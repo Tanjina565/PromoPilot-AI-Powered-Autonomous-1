@@ -8,6 +8,7 @@ import {
   Clock,
   TrendingUp,
   History,
+  CalendarClock,
   ShieldCheck,
   Cpu,
   LayoutDashboard,
@@ -146,6 +147,13 @@ export const Sidebar = () => {
                 <div className="flex items-center gap-3">
                   <History className="w-4 h-4" />
                   <span>Content History</span>
+                </div>
+                {!isAuthenticated && <Lock className="w-3 h-3 text-slate-400" />}
+              </NavLink>
+              <NavLink to="/schedules" className={navItemClass}>
+                <div className="flex items-center gap-3">
+                  <CalendarClock className="w-4 h-4" />
+                  <span>Post Scheduler</span>
                 </div>
                 {!isAuthenticated && <Lock className="w-3 h-3 text-slate-400" />}
               </NavLink>
