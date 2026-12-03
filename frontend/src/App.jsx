@@ -11,6 +11,7 @@ import { AiContentPage } from './pages/AiContentPage';
 import { MlPredictionPage } from './pages/MlPredictionPage';
 import { RecommendationsPage } from './pages/RecommendationsPage';
 import { ContentHistoryPage } from './pages/ContentHistoryPage';
+import { SchedulePage } from './pages/SchedulePage';
 import { ModelMetricsPage } from './pages/admin/ModelMetricsPage';
 import { PlatformMonitorPage } from './pages/admin/PlatformMonitorPage';
 import { UserManagementPage } from './pages/admin/UserManagementPage';
@@ -109,6 +110,14 @@ export function App() {
               element={
                 <ProtectedRoute featureName="Content Campaign History" requiredRole="Business Owner">
                   <ContentHistoryPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="schedules"
+              element={
+                <ProtectedRoute featureName="Post Scheduler" requiredRole="Business Owner">
+                  <SchedulePage />
                 </ProtectedRoute>
               }
             />

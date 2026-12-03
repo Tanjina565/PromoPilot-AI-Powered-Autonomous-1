@@ -1,8 +1,10 @@
 import app from './app.js';
 import { connectDB } from './config/db.js';
 import { config } from './config/env.js';
+import { startSchedulerWorker } from './workers/scheduler.worker.js';
 
 const startServer = async () => {
+  startSchedulerWorker(45000);
   // Bind to 0.0.0.0 to support both local and network interfaces simultaneously
   const server = app.listen(config.port, '0.0.0.0', () => {
     console.log(`=======================================================`);

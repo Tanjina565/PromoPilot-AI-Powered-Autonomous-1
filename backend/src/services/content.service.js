@@ -49,6 +49,13 @@ const DEFAULT_CONTENTS = [
 const memoryContents = new Map(DEFAULT_CONTENTS.map((c) => [c._id, c]));
 
 export class ContentService {
+  static async getById(id) {
+    if (mongoose.connection.readyState === 1) {
+      try { const content = await Content.findById(id); if (content) return content; } catch {}
+    }
+    return memoryContents.get(id) || null;
+  }
+
   static async generateContent({
     userId,
     businessId,
