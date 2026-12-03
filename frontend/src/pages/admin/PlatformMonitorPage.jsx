@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { recommendationService } from '../../services/recommendationService';
+import { reportService } from '../../services/reportService';
 import {
   ShieldCheck,
   Building2,
@@ -9,6 +10,7 @@ import {
   Layers,
   PieChart as PieIcon,
   Globe,
+  Download,
 } from 'lucide-react';
 import {
   PieChart,
@@ -28,6 +30,16 @@ const COLORS = ['#6366f1', '#8b5cf6', '#ec4899', '#f59e0b'];
 export const PlatformMonitorPage = () => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [reportLoading, setReportLoading] = useState(false);
+  const [reportError, setReportError] = useState('');
+
+  const downloadReport = async () => {
+    setReportLoading(true);
+    setReportError('');
+    try { await reportService.downloadPlatform(); }
+    catch (error) { setReportError(error.message || 'Could not generate the platform report.'); }
+    finally { setReportLoading(false); }
+  };
 
   useEffect(() => {
     const fetchPlatformStats = async () => {
@@ -47,14 +59,20 @@ export const PlatformMonitorPage = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
         <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
           Platform-Wide Governance & Monitoring
         </h2>
         <p className="text-xs text-slate-500 mt-1">
           Admin portal providing cross-tenant analytics, content throughput, and active AI engine health.
         </p>
+        </div>
+        <button type="button" onClick={downloadReport} disabled={reportLoading} className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50">
+          <Download className="h-4 w-4" />{reportLoading ? 'Generating PDF…' : 'Generate Platform-Wide PDF Report'}
+        </button>
       </div>
+      {reportError && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">{reportError}</div>}
 
       {loading ? (
         <div className="p-12 text-center text-slate-400 text-xs">Aggregating platform metrics...</div>

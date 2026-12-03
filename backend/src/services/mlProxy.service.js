@@ -27,7 +27,7 @@ export class MLProxyService {
       const response = await axios.post(`${config.mlServiceUrl}/api/v1/predict`, payload, {
         timeout: 5000,
       });
-      return response.data.data;
+      return { ...response.data.data, prediction_source: 'ml-service' };
     } catch (err) {
       console.warn(`[ML Proxy] FastAPI call fallback (${err.message}). Using native estimator.`);
       // Built-in intelligent estimation
@@ -36,6 +36,7 @@ export class MLProxyService {
       const bestHour = 19;
 
       return {
+        prediction_source: 'native_fallback',
         predicted_engagement: engagement,
         confidence: 0.865,
         probabilities: { High: 0.72, Medium: 0.21, Low: 0.07 },

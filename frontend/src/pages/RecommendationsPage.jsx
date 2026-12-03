@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { recommendationService } from '../services/recommendationService';
 import { businessService } from '../services/businessService';
+import { reportService } from '../services/reportService';
 import {
   TrendingUp,
   Sparkles,
@@ -11,6 +12,7 @@ import {
   CheckCircle2,
   ArrowUpRight,
   BarChart2,
+  Download,
 } from 'lucide-react';
 import {
   BarChart,
@@ -27,6 +29,17 @@ export const RecommendationsPage = () => {
   const [selectedBusinessId, setSelectedBusinessId] = useState('');
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [reportLoading, setReportLoading] = useState(false);
+  const [reportError, setReportError] = useState('');
+
+  const downloadReport = async () => {
+    if (!selectedBusinessId) return;
+    setReportLoading(true);
+    setReportError('');
+    try { await reportService.downloadCampaign(selectedBusinessId); }
+    catch (error) { setReportError(error.message || 'Could not generate the campaign report.'); }
+    finally { setReportLoading(false); }
+  };
 
   useEffect(() => {
     const fetchBusinesses = async () => {
@@ -66,14 +79,20 @@ export const RecommendationsPage = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
         <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
           AI Performance Recommendations
         </h2>
         <p className="text-xs text-slate-500 mt-1">
           Module 3 (M3-FR3): Evidence-based recommendations derived strictly from recorded post impressions and engagement metrics.
         </p>
+        </div>
+        <button type="button" onClick={downloadReport} disabled={!selectedBusinessId || reportLoading} className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50">
+          <Download className="h-4 w-4" />{reportLoading ? 'Generating PDF…' : 'Export PDF Report'}
+        </button>
       </div>
+      {reportError && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">{reportError}</div>}
 
       {/* Business Selector */}
       <div className="bg-white p-4 rounded-2xl border border-slate-200 flex items-center gap-4">
