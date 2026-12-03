@@ -37,6 +37,10 @@ const analyticsSchema = new mongoose.Schema(
     comments: { type: Number, default: 0 },
     shares: { type: Number, default: 0 },
     impressions: { type: Number, default: 0 },
+    clicks: { type: Number, default: null, min: 0 },
+    conversions: { type: Number, default: null, min: 0 },
+    spend: { type: Number, default: null, min: 0 },
+    revenue: { type: Number, default: null, min: 0 },
     engagementRate: { type: Number, default: 0 }, // calculated: (likes + comments + shares) / impressions * 100
     engagementLevel: {
       type: String,

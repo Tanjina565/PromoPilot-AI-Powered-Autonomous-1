@@ -78,6 +78,15 @@ const DEFAULT_ANALYTICS = [
 const memoryAnalytics = new Map(DEFAULT_ANALYTICS.map((a) => [a._id, a]));
 
 export class RecommendationService {
+  static async getAnalyticsRecords(businessId) {
+    if (mongoose.connection.readyState === 1) {
+      try {
+        return await Analytics.find(businessId ? { businessId } : {}).sort({ createdAt: -1 });
+      } catch (err) { /* Use the demo data if the database is unavailable. */ }
+    }
+    return Array.from(memoryAnalytics.values()).filter((item) => !businessId || item.businessId?.toString() === businessId.toString());
+  }
+
   static async recordAnalytics(data) {
     if (mongoose.connection.readyState === 1) {
       try {

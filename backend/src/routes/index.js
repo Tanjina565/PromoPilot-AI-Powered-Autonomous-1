@@ -8,6 +8,7 @@ import mlRoutes from './ml.routes.js';
 import recommendationRoutes from './recommendation.routes.js';
 import seedRoutes from './seed.routes.js';
 import scheduleRoutes from './schedule.routes.js';
+import reportRoutes from './report.routes.js';
 
 const router = Router();
 
@@ -21,5 +22,6 @@ router.use('/ml', mlRoutes);
 router.use('/recommendations', recommendationRoutes);
 router.use('/seed', seedRoutes);
 router.use('/schedules', scheduleRoutes);
+router.use('/reports', reportRoutes);
 
 export default router;
